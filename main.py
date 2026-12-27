@@ -15,6 +15,7 @@ from random import choice
 from ezquiz import APIGame, Q
 
 from conjugation_utils import conjugate, format_context, format_question_text
+from phrases import create_phrase_questions
 from verb_data import IRREGULAR_VERBS, PERSONS, REGULAR_VERBS, TENSES
 
 
@@ -126,6 +127,10 @@ def main():
 
     # Add all tense quizzes
     create_all_tense_quizzes(game)
+
+    # Add the phrase quiz
+    game.add_quiz("phrases", "Phrases", create_phrase_questions())
+    print("Added quiz: /phrases/ - Phrases")
 
     print()
     host = "0.0.0.0"
