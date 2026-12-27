@@ -475,6 +475,14 @@ IRREGULAR_OVERRIDES = {
             "Ellos": "sabrían",
             "Ustedes": "sabrían",
         },
+        "subjunctive": {
+            "Yo": "sepa",
+            "Tú": "sepas",
+            "Él/Ella": "sepa",
+            "Nosotros": "sepamos",
+            "Ellos": "sepan",
+            "Ustedes": "sepan",
+        },
     },
 }
 
