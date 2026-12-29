@@ -49,7 +49,7 @@ def create_phrase_question(category: str, rows: list[dict[str, str]]) -> Q:
 
     def explain(seed):
         row = by_phrase[seed]
-        return {"type": "text", "value": f"{row['answer']} - {row['reason']}"}
+        return {"type": "text_diff", "value": row["reason"]}
 
     return Q[str](
         get_seed=get_seed,
