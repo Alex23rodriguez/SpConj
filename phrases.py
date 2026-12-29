@@ -44,7 +44,6 @@ def create_phrase_question(category: str, rows: list[dict[str, str]]) -> Q:
         return {
             "text": seed.replace("[...]", f"({verb}) [...]"),
             "type": "fill",
-            "context": category.capitalize(),
         }
 
     def explain(seed):
