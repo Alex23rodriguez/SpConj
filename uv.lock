@@ -56,16 +56,16 @@ wheels = [
 
 [[package]]
 name = "ezquiz"
-version = "0.8.0"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastapi" },
     { name = "jinja2" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/26/7b/79cf36c7282806bf685aa7110912560c7802c6e461c303e194bfca189c15/ezquiz-0.8.0.tar.gz", hash = "sha256:48af91482c7719a02a6b10353b93699f0a6acbb5d84cef949165205df4571182", size = 34365, upload-time = "2026-12-29T04:37:57.557Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/3e/f7fd47088567801d9ca0fb7db410fa3a4f354485b51da68482b9d9a81524/ezquiz-0.10.0.tar.gz", hash = "sha256:4fdb9bbb420836d15e631eccf43c60f57087d4e6a000b42df7284aef92cad8e0", size = 35676, upload-time = "2027-01-01T08:46:19.735Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/45/783cf665e3356d788e3b08dc87b144bdfa490df13d403edbe2d828cd1776/ezquiz-0.8.0-py3-none-any.whl", hash = "sha256:cc6efe5513a8a969dee1e80b9ee42fe080c7469b03ddbd90e7ed13847a229987", size = 23144, upload-time = "2026-12-29T04:37:56.597Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/1b/e92316391ea4d88a98fc6b60e0f7b27d21c25cc483a8281ce4f0cefe7fb3/ezquiz-0.10.0-py3-none-any.whl", hash = "sha256:644a8839c5d4fe0b72427c72e190aaa4a4b9d1468106ad75800b1b8608354d06", size = 24680, upload-time = "2027-01-01T08:46:18.555Z" },
 ]
 
 [[package]]
@@ -286,7 +286,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ezquiz", specifier = ">=0.8.0" }]
+requires-dist = [{ name = "ezquiz", specifier = ">=0.10.0" }]
 
 [[package]]
 name = "starlette"
