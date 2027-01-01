@@ -145,20 +145,32 @@ def create_phrase_question(category: str, rows: list[dict[str, str]]) -> Q:
     with every other one exactly once before the schedule repeats. The server
     holds nothing: the client sends back the seed and the id it is answering,
     and the next question is derived from them.
+
+    Older versions of ezquiz do not pass the previous seed on, so the order
+    is kept on the server for those. The walk is the same either way.
     """
     by_phrase = {row["phrase"]: row for row in rows}
     phrases = list(by_phrase)
+    # The seed and the position of the last question, for the versions of
+    # ezquiz that do not send the previous seed back.
+    fallback: dict[str, tuple[str, int]] = {}
 
     def get_seed(previous=None):
         """Return the next phrase, given the seed and id of the previous one."""
         previous = previous if isinstance(previous, dict) else {}
         seed = previous.get("seed")
         ids = dict(previous.get("ids") or {})
-        if not isinstance(seed, str) or not seed_is_fresh(seed):
-            seed = new_seed()
-            ids = {}
-        index = int(ids.get(category, 0))
+        if isinstance(seed, str) and seed_is_fresh(seed):
+            index = int(ids.get(category, 0))
+        elif not hasattr(Q, "next_seed"):
+            # ezquiz does not hand the previous seed back, so keep the
+            # position here instead.
+            seed, index = fallback.get(category, (new_seed(), 0))
+        else:
+            seed, index = new_seed(), 0
         ids[category] = index + 1
+        if not hasattr(Q, "next_seed"):
+            fallback[category] = (seed, index + 1)
         walk = build_walk(len(phrases), f"{seed}:{category}")
         phrase = phrases[walk[index % len(walk)]]
         return {
